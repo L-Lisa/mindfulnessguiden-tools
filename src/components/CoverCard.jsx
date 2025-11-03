@@ -36,7 +36,7 @@ export default function CoverCard() {
           Välkommen till Verktygslådan för mindfulnessguider
         </h1>
 
-        <Accordion title="Safari browser: Såhär laddar du ned verktygslådan som app i telefonen >">
+        <Accordion title="Safari browser: Såhär laddar du ned verktygslådan som app i telefonen">
           <InstallInstructions />
         </Accordion>
       </div>
