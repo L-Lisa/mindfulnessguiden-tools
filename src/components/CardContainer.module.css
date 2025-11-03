@@ -1,0 +1,51 @@
+.cardContainer {
+  width: 100%;
+  min-height: 100vh; /* Allow container to grow beyond viewport */
+  position: relative;
+  overflow-x: hidden; /* Prevent horizontal scroll, keep swipe working */
+  overflow-y: visible; /* Allow vertical scrolling per iOS HIG */
+  /* iOS HIG: Smooth scrolling behavior */
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y pan-x; /* Allow both vertical scroll and horizontal swipe */
+}
+
+.cardWrapper {
+  display: flex;
+  width: 100%;
+  min-height: 100vh; /* Allow wrapper to accommodate taller cards */
+  transition: transform var(--transition-slow) ease-out;
+  will-change: transform;
+}
+
+.cardWrapper.animating {
+  pointer-events: none; /* Prevent interactions during animation */
+}
+
+.cardSlide {
+  flex: 0 0 100%;
+  width: 100%;
+  min-height: 100vh; /* Allow card to be taller than viewport */
+  display: flex;
+  align-items: flex-start; /* Start from top instead of center */
+  justify-content: center;
+  padding: var(--spacing-md);
+  padding-top: max(var(--spacing-md), env(safe-area-inset-top, 0px)); /* iOS HIG: Respect safe area */
+  padding-bottom: max(var(--spacing-md), env(safe-area-inset-bottom, 0px));
+  min-width: 0; /* Prevent flex item from overflowing */
+  /* Ensure content is scrollable */
+  overflow-y: visible;
+  overflow-x: hidden;
+}
+
+/* Prevent flash: Hide images in non-visible cards */
+.cardSlide:not([aria-current="page"]) img {
+  display: none;
+  visibility: hidden;
+}
+
+/* Desktop: center cards with max width */
+@media (min-width: 768px) {
+  .cardSlide {
+    padding: var(--spacing-lg);
+  }
+}

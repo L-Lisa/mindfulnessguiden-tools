@@ -1,0 +1,5 @@
+.App {
+  width: 100%;
+  min-height: 100%;
+  /* Allow vertical scrolling when content exceeds viewport */
+}

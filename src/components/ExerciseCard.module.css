@@ -1,0 +1,132 @@
+.exerciseCard {
+  width: 100%;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: var(--spacing-lg);
+  background-color: var(--color-background);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 4px 12px rgba(41, 53, 86, 0.08);
+  position: relative;
+  /* Allow content to exceed viewport height */
+}
+
+.watermark {
+  position: absolute;
+  top: var(--spacing-md);
+  right: var(--spacing-md);
+  font-size: var(--font-size-small);
+  color: var(--color-text-secondary);
+  opacity: 0.5;
+  z-index: 1;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  /* Allow content to flow naturally, body will handle scrolling */
+  padding-top: var(--spacing-md);
+  flex-grow: 0; /* Don't stretch unnecessarily */
+}
+
+.exerciseName {
+  font-size: var(--font-size-title);
+  font-weight: 700;
+  color: var(--color-text-primary);
+  line-height: var(--line-height-tight);
+  margin: 0 0 var(--spacing-md) 0;
+}
+
+.duration {
+  font-size: var(--font-size-large);
+  font-weight: 600;
+  color: var(--color-primary);
+  margin-bottom: var(--spacing-lg);
+}
+
+.instructionsContainer {
+  /* Allow content to flow naturally, body scrolling will handle overflow */
+  padding-right: var(--spacing-sm);
+  margin-bottom: var(--spacing-md); /* Consistent spacing below text */
+}
+
+.instructions {
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-relaxed);
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+.logoContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: var(--spacing-md);
+  margin-top: var(--spacing-sm);
+  border-top: 1px solid var(--color-border);
+  flex-shrink: 0;
+}
+
+.logo {
+  max-width: 120px;
+  width: 120px; /* Explicit width to prevent full-size flash */
+  height: auto;
+  object-fit: contain;
+  opacity: 0; /* Start hidden to prevent flash */
+  animation: fadeInLogo 0.3s ease-in 0.1s forwards;
+}
+
+/* Smooth fade-in to prevent seizure-triggering flash */
+@keyframes fadeInLogo {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.8; /* Final opacity */
+  }
+}
+
+/* Mobile adjustments */
+@media (max-width: 480px) {
+  .exerciseName {
+    font-size: 24px;
+  }
+
+  .duration {
+    font-size: 20px;
+  }
+
+  .logo {
+    max-width: 100px;
+  }
+}
+
+/* Desktop: center card with max width, tighter spacing */
+@media (min-width: 768px) {
+  .exerciseCard {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: var(--spacing-md); /* Tighter padding on desktop */
+  }
+
+  .content {
+    padding-top: var(--spacing-sm); /* Reduced top padding */
+  }
+
+  .exerciseName {
+    margin-bottom: var(--spacing-sm); /* Tighter spacing */
+  }
+
+  .duration {
+    margin-bottom: var(--spacing-md); /* Reduced spacing */
+  }
+
+  .instructionsContainer {
+    margin-bottom: var(--spacing-sm); /* Minimal gap before logo */
+  }
+
+  .logoContainer {
+    padding-top: var(--spacing-sm); /* Reduced padding above logo */
+    margin-top: var(--spacing-xs); /* Minimal margin */
+  }
+}

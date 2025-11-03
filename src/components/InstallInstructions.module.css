@@ -1,0 +1,52 @@
+.instructions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.sectionTitle {
+  font-size: var(--font-size-body);
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-sm);
+}
+
+.steps {
+  list-style: none;
+  counter-reset: step-counter;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  padding-left: 0;
+}
+
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+  counter-increment: step-counter;
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-relaxed);
+}
+
+.step::before {
+  content: counter(step-counter) ".";
+  font-weight: 600;
+  color: var(--color-primary);
+  min-width: 24px;
+}
+
+.stepIcon {
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.step span:last-child {
+  flex: 1;
+}
