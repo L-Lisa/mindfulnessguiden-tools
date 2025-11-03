@@ -39,8 +39,7 @@
 
 /* Prevent flash: Hide images in non-visible cards */
 .cardSlide:not([aria-current="page"]) img {
-  display: none;
-  visibility: hidden;
+  display: none; /* display: none is sufficient, prevents rendering and loading */
 }
 
 /* Desktop: center cards with max width */
